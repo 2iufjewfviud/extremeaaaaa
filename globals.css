@@ -1,0 +1,107 @@
+import Link from "next/link";
+import { ArrowRight, Sparkles } from "lucide-react";
+
+const posts = [
+  {
+    slug: "world-cup",
+    title: "WORLD CUP! ⚽",
+    category: "Pet Simulator 99",
+    date: "June 27, 2026",
+    summary:
+      "The WORLD CUP kicks off and the spotlight is yours. Charge your strike, line up the net, then yeet for limited pets, huge rewards, and a fresh event loop.",
+    image:
+      "https://bigblog-storage.s3.us-east-1.amazonaws.com/thumbnail_PS_99_soccer_event_6ae144d669.png",
+  },
+  {
+    slug: "backrooms-game-over",
+    title: "Backrooms Game Over! 🎭",
+    category: "Pet Simulator 99",
+    date: "June 20, 2026",
+    summary:
+      "Take on the deep backrooms, beat the game master, and chase the Gargantuan 1x1x1x1 in a faster, more chaotic co-op event.",
+    image: "https://biggames.io/game-thumbnails/ps99.webp",
+  },
+  {
+    slug: "backrooms-daydream",
+    title: "Backrooms Daydream! 🎈",
+    category: "Pet Simulator 99",
+    date: "June 13, 2026",
+    summary:
+      "A party-warped adventure with boss fights, locked-room runs, and new loot hidden across the dreamlike map.",
+    image: "https://biggames.io/game-thumbnails/bp2.webp",
+  },
+];
+
+export default function BlogsPage() {
+  const [featuredPost, ...listPosts] = posts;
+
+  return (
+    <div className="min-h-screen bg-[color:var(--background)] text-[color:var(--foreground)]">
+      <section className="px-6 py-12 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-[1.5rem] border border-[color:var(--border)] bg-[color:var(--card)] p-8 sm:p-10 lg:p-12">
+            <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[color:var(--background)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-[color:var(--accent)]">
+                  <Sparkles size={14} /> Developer blogs
+                </div>
+                <div className="space-y-4">
+                  <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+                    Stories, updates, and event notes from the team.
+                  </h1>
+                  <p className="max-w-2xl text-base leading-8 text-[color:var(--muted)]">
+                    The latest posts from BIG Games, written for players who want a clear view of what is changing and why.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-[1.5rem] border border-[color:var(--border)] bg-[color:var(--card)] p-5">
+                <div className="overflow-hidden rounded-[1.25rem] border border-[color:var(--border)]">
+                  <img
+                    src={featuredPost.image}
+                    alt={featuredPost.title}
+                    className="h-56 w-full object-cover sm:h-64"
+                  />
+                </div>
+                <div className="mt-5 space-y-3">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--accent)]">{featuredPost.category}</p>
+                  <h2 className="text-2xl font-semibold">{featuredPost.title}</h2>
+                  <p className="text-sm leading-7 text-[color:var(--muted)]">{featuredPost.summary}</p>
+                  <Link
+                    href={`/blogs/${featuredPost.slug}`}
+                    className="inline-flex items-center gap-2 font-semibold text-[color:var(--foreground)] transition hover:text-[color:var(--accent)]"
+                  >
+                    Read more <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {listPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blogs/${post.slug}`}
+                className="group overflow-hidden rounded-[1.25rem] border border-[color:var(--border)] bg-[color:var(--card)] p-0 transition hover:opacity-80"
+              >
+                <div className="overflow-hidden">
+                  {post.image ? <img src={post.image} alt={post.title} className="h-40 w-full object-cover" loading="lazy" /> : null}
+                </div>
+                <div className="p-6">
+                  <p className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--accent)]">{post.category}</p>
+                  <h3 className="mt-3 text-2xl font-semibold">{post.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[color:var(--muted)]">{post.summary}</p>
+                  <div className="mt-5 flex items-center justify-between text-sm font-semibold text-[color:var(--foreground)]">
+                    <span>{post.date}</span>
+                    <span className="transition group-hover:text-[color:var(--accent)]">Read more →</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
